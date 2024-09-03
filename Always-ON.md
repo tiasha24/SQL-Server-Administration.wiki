@@ -1,0 +1,6 @@
+8.	Always ON
+In case of file corruption, data can be restored back via log shipping, replication, database mirroring. But if datacenters collapse, then we need to configure Always ON.
+Always ON is basically having one primary server replicated to 2 or more secondary servers and the data flowing between them is synchronized. Introduced in 2012. It is supported in enterprise edition. Failovers are not caused by file corruption or data loss. Here each secondary databases that are hosted in different secondary servers are independent of each other.
+In 2017, two architectures were introduced. one is read-scale balancing. A read-scale availability group provides a read only access and not high availability to secondary databases hence failover is not automatic and no cluster manager is present.
+While adding a database to availability group, it gets added to primary replica first. It is not available to secondary replica until a backup is taken of the new database and the same is restored in the secondary replica (restore with no recovery). This keeps the database in restoring state in secondary replica.
+In 2019, server increases the max number of replicas from 3 to 5. That is one can host 1 primary replica and 4 secondary replicas in a cluster.
